@@ -1,0 +1,5 @@
+Paleta kolorów Pink Feathers
+
+#F58CBE
+#ffffff
+#010101

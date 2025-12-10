@@ -1,0 +1,367 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Times New Roman', Times, serif;
+}
+.piurka{
+  position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;      /* TERAZ zajmuje cały main */
+    overflow: hidden;
+    z-index: 0;        /* piórka w tle */
+    pointer-events: none;
+}
+.set{
+  position: relative;
+    width: 100%;
+    height: 100%;
+}
+main > * {
+    position: relative;
+    z-index: 10;
+}
+.piuro{
+ position: absolute;
+    top: -150px;
+    animation: animate 15s linear infinite;
+    transform: rotate(0deg);
+}
+.piuro img{
+ width: 100px; 
+    height: auto;
+}
+.piuro:nth-child(1) { left: 10%; animation-delay: 0s; }
+.piuro:nth-child(2) { left: 30%; animation-delay: -3s; }
+.piuro:nth-child(3) { left: 50%; animation-delay: -6s; }
+.piuro:nth-child(4) { left: 70%; animation-delay: -9s; }
+.piuro:nth-child(5) { left: 90%; animation-delay: -12s; }
+.piuro:nth-child(6) { left: 20%; animation-delay: -1s; }
+.piuro:nth-child(7) { left: 40%; animation-delay: -4s; }
+.piuro:nth-child(8) { left: 60%; animation-delay: -7s; }
+.piuro:nth-child(9) { left: 80%; animation-delay: -10s; }
+.piuro:nth-child(10) { left: 15%; animation-delay: -2s; }
+@keyframes animate{
+     0% {
+        top: -150px;
+        opacity: 0;
+        transform: rotate(0deg);
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        top: 120%;
+        opacity: 0;
+        transform: rotate(360deg);
+    }
+}
+header, nav, main, footer, section{
+  position: relative;
+  z-index: 1;
+}
+header {
+  margin: auto;
+  font-family: 'Times New Roman', Times, serif;
+  background-image: url(baner_piora.jpg);
+  height: 120px;
+  text-align: center;
+
+    padding-left: 20px;
+    display: flex; /* Ustaw kontener jako flexbox */
+    justify-content: center; /* Wyrównaj elementy do lewej strony (początku osi głównej) */
+    align-items: center; /* Opcjonalnie: wyśrodkuj elementy pionowo w nagłówku */
+    padding-left: 20px;
+}
+#znak_wodny{
+height: 100px;
+justify-content: left;
+filter:
+drop-shadow(8px, 8px, 2px rgb(137, 125, 127))
+}
+nav{
+    display: flex;
+  justify-content: space-around; /* wyrównanie do prawej */
+  gap: 10px; /* odstęp między linkami */
+  background-color: black; /* (jeśli chcesz, jak na screenie) */
+  padding: 10px;
+  height: 50px;
+   padding-right: 20px;
+}
+.btn{
+    display: inline-block;
+  background-color: pink;
+  color: black;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+    box-shadow: 4px 4px 0px rgb(131, 89, 107);
+}
+#logo{
+    width: 25%;
+    height: 25%;
+}
+main{
+     background-color: pink;
+    display: flex;
+    flex-direction: row;
+    justify-content: center; /* treść od góry */
+    align-items: center;         /* WYŚRODKOWANIE W POZIOMIE */
+    width: 100%;
+    min-height: 400px;          /* WYDŁUŻENIE MAIN W DÓŁ */
+    margin: 0 auto;  
+}
+#info{
+    width: 60%;
+}
+#prawa{
+    display: flex;
+    flex-direction: column;
+}
+
+#zawartosc{
+    height: 60%;
+}
+#logo{
+    height: 300px;
+    width: 300px;
+    border-radius: 50%;
+}
+footer{
+    height: 50px;
+    background-color: black;
+    color: white;
+    text-align: center;
+    justify-content: center;
+}
+#logo{
+ margin-top: 30px;
+ opacity: 0;
+      transform: translateX(-200%);
+      animation: slideIn 2s ease-out forwards;
+}
+@keyframes slideIn {
+      0% {
+        transform: translateX(200%);
+        opacity: 0;
+      }
+      100% {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    h1{
+      background-color: pink;
+      text-align: center;
+    }
+    #dlaczego_my{
+      display: flex;
+      flex-direction: row;
+    }
+#zdjecie {
+ position: relative;
+    width: 80%;              /* szerokość kontenera zdjęć, np 80% strony */
+    max-width: 640px;        /* maksymalna szerokość, jeśli chcesz */
+    height: 360px;
+    overflow: hidden;
+}
+
+#zdjecie img {
+  position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: fade 50s infinite;
+}
+
+/* Kolejność zdjęć */
+#zdjecie img:nth-child(1)  { animation-delay: 0s; }
+#zdjecie img:nth-child(2)  { animation-delay: 5s; }
+#zdjecie img:nth-child(3)  { animation-delay: 10s; }
+#zdjecie img:nth-child(4)  { animation-delay: 15s; }
+#zdjecie img:nth-child(5)  { animation-delay: 20s; }
+#zdjecie img:nth-child(6)  { animation-delay: 25s; }
+#zdjecie img:nth-child(7)  { animation-delay: 30s; }
+#zdjecie img:nth-child(8)  { animation-delay: 35s; }
+#zdjecie img:nth-child(9)  { animation-delay: 40s; }
+#zdjecie img:nth-child(10) { animation-delay: 45s; }
+
+@keyframes fade {
+  0%    { opacity: 0; }
+  2%    { opacity: 1; }   /* wejście */
+  18%   { opacity: 1; }   /* pełna widoczność */
+  20%   { opacity: 0; }   /* zejście */
+  100%  { opacity: 0; }
+}
+#info1, #info2 {
+    width: 30%px; 
+}
+#info2{
+  margin-left: 5px;
+}
+#zmiana {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+  margin-right: 25px;
+}
+#info-wrapper {
+   display: flex;
+    justify-content: center;
+    align-items: flex-start; /* wyrównanie do góry */
+    gap: 40px;
+}
+#zmiana {
+    display: flex;
+    justify-content: center; 
+    width: 100%;             
+    margin: 40px 0;      
+}
+h1, #dlaczego_my{
+  background-color: pink;
+  padding: 35px;
+}
+.zalety{
+  background-color: white;
+    border-radius: 10px;
+    box-shadow: 4px 4px 0px rgb(131, 89, 107);
+    margin-bottom: 20px;
+    padding: 15px; 
+}
+.zdj{
+  border-radius: 10px;
+}
+#wprowadzenie{
+  background-color: white;
+  border-radius: 30% 70% / 50% 50%;
+  padding: 15px;
+}
+#media {
+  display: flex;
+  gap: 30px;
+  transition: 0.3s;
+  position: relative;
+  height: auto  ;
+}
+.cards {
+  display: flex;
+  gap: 30px;
+  transition: 0.3s;
+  position: relative;
+}
+
+/* Wygląd kart */
+.card {
+  width: 180px;
+  height: 240px;
+  border-radius: 18px;
+  box-shadow: 0 0 20px rgb(79, 53, 57);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  color: white;
+  transition: 
+    transform 0.35s,
+    filter 0.35s,
+    opacity 0.35s;
+  position: relative;
+}
+#karta1{
+  background-image: url(media1.png);
+}
+#karta2{
+  background-image: url(media2.png);
+}
+#karta3{
+  background-image: url(media3.png);
+}
+#karta4{
+  background-image: url(media4.png);
+}
+/* Gdy najedziesz na kontener — wszystkie karty rozmazują się */
+.cards:hover .card {
+  filter: blur(3px);
+  opacity: 0.6;
+  transform: scale(0.9);
+}
+
+/* Gdy najedziesz na konkretną kartę — jest jasna, ostra i większa */
+.card:hover {
+  filter: blur(0) brightness(1.2);
+  opacity: 1;
+  transform: scale(1.2) translateY(-20px);
+  z-index: 10;
+}
+#dressage{
+text-align: center;
+color: black;
+}
+#ssd{
+color: white;
+
+}
+
+#wlascicielki{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  background-color: pink;
+}
+#via, #smierdziel{
+  height: auto;
+  width: auto;
+  background-color: white;
+  border-radius: 10%;
+  padding: 10px;
+}
+#lewe{
+width: 60%;
+}
+#prawe{
+width: 40%;
+justify-content: center;
+align-items: center;
+margin-top: 70px;
+}
+#stroj
+{
+  display: flex;
+  flex-direction: row;
+}
+#zdjecie_stroju{
+  width: 500px;
+  height: 500px;
+}
+#zdjecie_wlascicielek{
+  height: 300px;
+  width: auto;
+  justify-content: center;
+  border-radius: 10px;
+}
+#filmy{
+  display: flex;
+  flex-direction: column;
+  height: 100px;
+  width: auto;
+}
+video{
+  height: 200px;
+  width: auto;
+}
+#rekrutacja_link{
+  color: white;
+  text-decoration: none;
+  background-color: black;
+  border-radius: 10px;
+   box-shadow: 0 0 20px rgb(79, 53, 57);
+  padding: 10px;
+}
